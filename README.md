@@ -362,6 +362,7 @@ PostHogSDK.shared.debug(true)
 | `preloadFeatureFlags` | `Bool` | true | Preload flags on startup |
 | `captureApplicationLifecycleEvents` | `Bool` | false | Track app lifecycle |
 | `captureScreenViews` | `Bool` | false | Auto-track screens |
+| `captureDeepLinks` | `Bool` | true (Android) | Auto-track `Deep Link Opened` with every query parameter; Android only |
 | `captureElementInteractions` | `Bool` | false | Autocapture (iOS only) |
 | `personProfiles` | `PostHogPersonProfiles` | `.identifiedOnly` | Profile creation mode |
 | `sessionReplay` | `Bool` | false | Enable session recording |

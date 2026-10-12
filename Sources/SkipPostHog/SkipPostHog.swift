@@ -674,6 +674,30 @@ public class PostHogConfig {
         }
     }
 
+    /// Whether the SDK captures a `Deep Link Opened` event on its own whenever an
+    /// activity starts with a VIEW intent. Android only: posthog-android defaults this
+    /// to `true` and copies every query parameter of the link into the event's
+    /// properties, so a link that carries a token or a credential ends up in
+    /// analytics verbatim. posthog-ios has no such capture; there the property reads
+    /// `false` and setting it does nothing.
+    ///
+    /// Must be set before `PostHogSDK.shared.setup(_:)`.
+    public var captureDeepLinks: Bool {
+        get {
+            #if !SKIP
+            false
+            #else
+            self.platformValue.captureDeepLinks
+            #endif
+        }
+
+        set {
+            #if SKIP
+            self.platformValue.captureDeepLinks = newValue
+            #endif
+        }
+    }
+
     public var enableSwizzling: Bool {
         get {
             #if !SKIP
